@@ -1,13 +1,19 @@
-data class SecurityTool(val name: String, val category: String, val price: Double)
-fun main () {
-val tool1 = SecurityTool(“YubiKey 5”, “Hardware”, 55.0)
-val too12 = SecurityTool(“YubiKey 5”, “Hardware”, 55.0)
-println(tool1)
-println(“Are they identical? ${tool1 == too12}”)
-val saleTool = tool1.copy(price = 40.0)
-println(“Sale version: $saleTool”)
+open class AppUser(val username: String, val email: String) {
+    open fun showBadge() = println("User: $username ($email)")
 }
-Output:
-SecurityTool(name=YubiKey 5, category=Hardware, price=55.0)
-Are they identical? true
-Sale version: SecurityTool(name=YubiKey 5, category=Hardware, price=40.0)
+
+class StudentUser(username: String, email: String, val gpa: Double) : AppUser(username, email) {
+    override fun showBadge() = println("Student: $username | GPA: $gpa")
+}
+
+class TeacherUser(username: String, email: String, val course: String) : AppUser(username, email) {
+    override fun showBadge() = println("Teacher: $username | Course: $course")
+}
+
+fun main() {
+    val users: List<AppUser> = listOf(
+        StudentUser("ali_99", "ali@turath.edu.iq", 3.7),
+        TeacherUser("dr_ibrahim", "ibrahim@turath.edu.iq", "CyB302")
+    )
+    for (u in users) u.showBadge()
+}
